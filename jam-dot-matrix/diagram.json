@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "author": "NerDikmen",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "matrix",
+      "top": -200,
+      "left": -360,
+      "attrs": {
+        "chain": "4"
+      }
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc",
+      "top": 120,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 240,
+      "left": 220,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "matrix:V+",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "matrix:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "matrix:DIN",
+      "esp:23",
+      "green",
+      []
+    ],
+    [
+      "matrix:CLK",
+      "esp:18",
+      "yellow",
+      []
+    ],
+    [
+      "matrix:CS",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "rtc:5V",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "rtc:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "rtc:SDA",
+      "esp:21",
+      "green",
+      []
+    ],
+    [
+      "rtc:SCL",
+      "esp:22",
+      "yellow",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "esp:34",
+      "purple",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
